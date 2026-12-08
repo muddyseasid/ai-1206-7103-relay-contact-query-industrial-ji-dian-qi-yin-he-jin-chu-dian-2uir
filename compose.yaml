@@ -1,0 +1,18 @@
+services:
+  relay-contact-query:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "19603:8000"
+    environment:
+      RELAY_HOST: "0.0.0.0"
+      RELAY_PORT: "8000"
+      RELAY_CONFIG_DIR: "/app/configs"
+      RELAY_DB_PATH: "/tmp/relay_contact_query/relay_state.sqlite"
+      RELAY_EXPORT_DIR: "/tmp/relay_contact_query/exports"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 3

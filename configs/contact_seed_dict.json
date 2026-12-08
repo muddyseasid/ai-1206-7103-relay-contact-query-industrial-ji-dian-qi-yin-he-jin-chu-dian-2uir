@@ -1,0 +1,42 @@
+{
+  "edition_label": "seed-relay-contact-v1",
+  "canonical_nodes": [
+    "AgSnO2",
+    "AgCdO",
+    "AgNi",
+    "AgW",
+    "Ag",
+    "DC-13感性直流灭弧",
+    "AC-15控制线圈负载",
+    "AC-3电机启停抗熔焊",
+    "双断点桥式分断"
+  ],
+  "edges": [
+    {"src": "银氧化锡", "dst": "氧化锡银", "weight": 0.94, "tag": "alias"},
+    {"src": "氧化锡银", "dst": "银氧化锡", "weight": 0.91, "tag": "alias"},
+    {"src": "银氧化锡", "dst": "AgSnO2", "weight": 0.98, "tag": "canonical"},
+    {"src": "无镉银氧化锡", "dst": "AgSnO2", "weight": 0.97, "tag": "rohs"},
+    {"src": "银锡", "dst": "银氧化锡", "weight": 0.89, "tag": "slang"},
+    {"src": "AgSnO2", "dst": "DC-13感性直流灭弧", "weight": 0.92, "tag": "duty"},
+    {"src": "AgSnO2", "dst": "AC-3电机启停抗熔焊", "weight": 0.90, "tag": "duty"},
+    {"src": "银氧化镉", "dst": "镉银", "weight": 0.93, "tag": "alias"},
+    {"src": "镉银", "dst": "银氧化镉", "weight": 0.90, "tag": "alias"},
+    {"src": "银氧化镉", "dst": "AgCdO", "weight": 0.96, "tag": "canonical"},
+    {"src": "AgCdO", "dst": "AgSnO2", "weight": 0.86, "tag": "rohs_substitute"},
+    {"src": "银镍", "dst": "镍银合金", "weight": 0.92, "tag": "alias"},
+    {"src": "镍银合金", "dst": "银镍", "weight": 0.88, "tag": "alias"},
+    {"src": "银镍", "dst": "AgNi", "weight": 0.95, "tag": "canonical"},
+    {"src": "细晶银镍", "dst": "AgNi", "weight": 0.93, "tag": "canonical"},
+    {"src": "AgNi", "dst": "AC-15控制线圈负载", "weight": 0.87, "tag": "duty"},
+    {"src": "银钨", "dst": "钨银", "weight": 0.93, "tag": "alias"},
+    {"src": "钨银", "dst": "银钨", "weight": 0.91, "tag": "alias"},
+    {"src": "银钨", "dst": "AgW", "weight": 0.96, "tag": "canonical"},
+    {"src": "耐弧钨银", "dst": "AgW", "weight": 0.95, "tag": "canonical"},
+    {"src": "AgW", "dst": "DC-13感性直流灭弧", "weight": 0.94, "tag": "duty"},
+    {"src": "AgW", "dst": "双断点桥式分断", "weight": 0.89, "tag": "structure"},
+    {"src": "纯银", "dst": "软银", "weight": 0.92, "tag": "alias"},
+    {"src": "软银", "dst": "纯银", "weight": 0.90, "tag": "alias"},
+    {"src": "纯银", "dst": "Ag", "weight": 0.95, "tag": "canonical"},
+    {"src": "细银", "dst": "Ag", "weight": 0.91, "tag": "canonical"}
+  ]
+}

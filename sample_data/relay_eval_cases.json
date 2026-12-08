@@ -1,0 +1,36 @@
+{
+  "description": "Offline evaluation dataset with normal queries, empty-positive queries, and all-negative candidate buckets.",
+  "k": 3,
+  "cases": [
+    {
+      "query_id": "eval-01",
+      "query": "银氧化锡 30A 感性直流",
+      "ranked_ids": ["AgSnO2-DC13-30A", "AgW-DC13-40A", "AgCdO-DC13-25A", "AgNi-AC15-10A"],
+      "relevant_ids": ["AgSnO2-DC13-30A", "AgW-DC13-40A"]
+    },
+    {
+      "query_id": "eval-02",
+      "query": "耐弧钨银 50A 电磁阀",
+      "ranked_ids": ["AgSnO2-DC13-30A", "AgW-DC13-50A", "AgNi-AC15-8A"],
+      "relevant_ids": ["AgW-DC13-50A"]
+    },
+    {
+      "query_id": "eval-03-empty-pos",
+      "query": "木工自攻螺丝 M4 镀锌",
+      "ranked_ids": ["AgSnO2-DC13-30A", "AgNi-AC15-10A"],
+      "relevant_ids": []
+    },
+    {
+      "query_id": "eval-04-all-neg",
+      "query": "细晶银镍 24VDC 20A 感性",
+      "ranked_ids": ["Ag-2A-resistive", "AgNi-5A-resistive", "Cu-bar-100A"],
+      "relevant_ids": ["AgSnO2-DC13-20A"]
+    },
+    {
+      "query_id": "eval-05-empty-cands",
+      "query": "纯银 50A 高压灭弧",
+      "ranked_ids": [],
+      "relevant_ids": ["AgW-DC13-50A"]
+    }
+  ]
+}

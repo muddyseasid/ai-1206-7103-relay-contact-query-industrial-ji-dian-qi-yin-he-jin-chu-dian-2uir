@@ -1,0 +1,59 @@
+{
+  "description": "Dirty and normal industrial relay contact search queries covering BOM, full-width, zero-width Cf, combining marks, inductive DC loads, and everyday hardware OOD samples.",
+  "queries": [
+    {
+      "id": "q-norm-01",
+      "raw_query": "银氧化锡 30A 感性直流 1NO1NC 24VDC",
+      "expected_alloy": "AgSnO2",
+      "expected_category": "DC-13",
+      "logits": [6.4, 2.1, -1.2, 1.8, -4.5],
+      "candidates": ["AgSnO2", "AgCdO", "AgNi", "AgW", "Ag"],
+      "kind": "normal"
+    },
+    {
+      "id": "q-dirty-bom-02",
+      "raw_query": "\ufeffＡｇ\u200bＮｉ１０\u200c　１ＮＯ１ＮＣ　24VDC 15A 感性直流",
+      "expected_alloy": "AgNi",
+      "expected_category": "DC-13",
+      "logits": [5.8, 1.4, 3.2, -0.5, -3.0],
+      "candidates": ["AgSnO2", "AgCdO", "AgNi", "AgW", "Ag"],
+      "kind": "dirty_guard_block"
+    },
+    {
+      "id": "q-dirty-soft-03",
+      "raw_query": "⚡纯银\u200d 10A 直流电机启停 48VDC 双断点",
+      "expected_alloy": "Ag",
+      "expected_category": "DC-13",
+      "logits": [4.9, 1.2, -0.8, 3.8, -5.0],
+      "candidates": ["AgSnO2", "AgCdO", "AgNi", "AgW", "Ag"],
+      "kind": "dirty_soft_silver_block"
+    },
+    {
+      "id": "q-dirty-extreme-04",
+      "raw_query": "耐弧钨银 50A 220VDC 电磁阀感性",
+      "expected_alloy": "AgW",
+      "expected_category": "DC-13",
+      "logits": [-498.0, -499.0, -500.0, 500.0, -495.0],
+      "candidates": ["AgSnO2", "AgCdO", "AgNi", "AgW", "Ag"],
+      "kind": "extreme_logits"
+    },
+    {
+      "id": "q-ood-hardware-05",
+      "raw_query": "304不锈钢门锁合页 厨房水龙头硅胶垫圈",
+      "expected_alloy": "UNKNOWN",
+      "expected_category": "UNKNOWN",
+      "logits": [0.15, 0.10, -0.05, 0.08, -0.12],
+      "candidates": ["AgSnO2", "AgCdO", "AgNi", "AgW", "Ag"],
+      "kind": "ood_hardware"
+    },
+    {
+      "id": "q-combining-06",
+      "raw_query": "AgSnO\u20602 20A AC-15 220VAC 2C",
+      "expected_alloy": "AgSnO2",
+      "expected_category": "AC-15",
+      "logits": [5.2, 2.0, 0.3, 0.9, -2.5],
+      "candidates": ["AgSnO2", "AgCdO", "AgNi", "AgW", "Ag"],
+      "kind": "dirty_format_char"
+    }
+  ]
+}

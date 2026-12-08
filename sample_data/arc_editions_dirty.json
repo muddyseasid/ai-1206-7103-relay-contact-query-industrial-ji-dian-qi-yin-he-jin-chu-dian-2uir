@@ -1,0 +1,70 @@
+{
+  "description": "Arc-suppression dictionary rollout editions including cyclic alias edges, overlapping UTC policy windows, and stale version conflicts.",
+  "valid_rollout_edition": {
+    "edition_label": "arc-dict-v2-rohs-tightened",
+    "rohs_cadmium_strict": true,
+    "calibration": {
+      "temperature": 1.25,
+      "free_energy_threshold": -2.8,
+      "min_confidence": 0.45
+    },
+    "edges": [
+      {"src": "银氧化锡", "dst": "氧化锡银", "weight": 0.95, "tag": "alias"},
+      {"src": "氧化锡银", "dst": "银氧化锡", "weight": 0.92, "tag": "alias"},
+      {"src": "银氧化锡", "dst": "AgSnO2", "weight": 0.99, "tag": "canonical"},
+      {"src": "氧化锡铟银", "dst": "AgSnO2", "weight": 0.96, "tag": "canonical"},
+      {"src": "AgSnO2", "dst": "DC-13感性直流灭弧", "weight": 0.95, "tag": "duty"},
+      {"src": "银镉", "dst": "AgCdO", "weight": 0.90, "tag": "canonical"},
+      {"src": "AgCdO", "dst": "AgSnO2", "weight": 0.94, "tag": "rohs_substitute"},
+      {"src": "银镍", "dst": "AgNi", "weight": 0.93, "tag": "canonical"},
+      {"src": "银钨", "dst": "AgW", "weight": 0.96, "tag": "canonical"}
+    ],
+    "policy_windows": [
+      {
+        "policy_id": "win-dc13-v2-h1",
+        "scope": "DC-13",
+        "start_utc": "2026-01-01T00:00:00Z",
+        "end_utc": "2026-06-01T00:00:00Z",
+        "blocked_alloys": ["Ag", "AgNi"],
+        "min_current_a": 8.0,
+        "recommended_alloy": "AgSnO2",
+        "reason": "H1 DC-13 inductive arc threshold 8A"
+      },
+      {
+        "policy_id": "win-dc13-v2-h2",
+        "scope": "DC-13",
+        "start_utc": "2026-06-01T00:00:00Z",
+        "end_utc": "2027-01-01T00:00:00Z",
+        "blocked_alloys": ["Ag", "AgNi", "AgCdO"],
+        "min_current_a": 6.0,
+        "recommended_alloy": "AgSnO2",
+        "reason": "H2 RoHS and stricter DC-13 6A threshold"
+      }
+    ]
+  },
+  "conflicting_window_edition": {
+    "edition_label": "arc-dict-overlap-bad",
+    "policy_windows": [
+      {
+        "policy_id": "win-overlap-a",
+        "scope": "DC-13",
+        "start_utc": "2026-05-01T00:00:00+08:00",
+        "end_utc": "2026-07-01T00:00:00Z",
+        "blocked_alloys": ["Ag"],
+        "min_current_a": 5.0,
+        "recommended_alloy": "AgSnO2",
+        "reason": "Window A"
+      },
+      {
+        "policy_id": "win-overlap-b",
+        "scope": "DC-13",
+        "start_utc": "2026-06-15T00:00:00Z",
+        "end_utc": "2026-08-01T00:00:00Z",
+        "blocked_alloys": ["Ag", "AgNi"],
+        "min_current_a": 10.0,
+        "recommended_alloy": "AgW",
+        "reason": "Window B overlapping Window A"
+      }
+    ]
+  }
+}
